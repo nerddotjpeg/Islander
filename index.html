@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Islander of the Day — USA S8</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&display=swap');
+
+:root{
+  --panel-bg: rgba(20,4,16,0.7);
+  --panel-bg-strong: rgba(20,4,16,0.9);
+  --gold:#FFE066;
+  --hot-pink:#FF2D95;
+  --correct:#2DE295;
+  --close:#FF8A3D;
+  --wrong: rgba(20,4,16,0.65);
+  --cream:#FFFFFF;
+  --ink:#1A0313;
+  --line: rgba(255,255,255,0.28);
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  min-height:100vh;
+  background: 
+    linear-gradient(rgba(20, 4, 16, 0.45), rgba(20, 4, 16, 0.45)),
+    url('https://www.travelandleisure.com/thmb/9GFVHl3YmoBrdhTAD30gAb186ho=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/TAL-header-love-island-villla-season-8-LOVEISLEVILLA0626-dffd8f5cbb034c94ba7eebb59f044130.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  font-family:'Josefin Sans', sans-serif;
+  color:var(--cream);
+  padding-bottom:60px;
+}
+
+header{
+  text-align:center;
+  padding:38px 20px 18px;
+  position:relative;
+}
+.eyebrow{
+  font-size:12.5px;
+  font-weight:600;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  color:var(--gold);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+  margin-bottom:10px;
+}
+h1{
+  font-weight:700;
+  font-size:clamp(36px, 8vw, 62px);
+  letter-spacing:0.03em;
+  margin:0;
+  line-height:0.95;
+  text-transform:uppercase;
+  color:var(--cream);
+  text-shadow: 0 4px 8px rgba(0,0,0,0.5);
+}
+h1 span{color:var(--gold);}
+.subtitle{
+  margin-top:10px;
+  font-size:15px;
+  font-weight:500;
+  color:var(--cream);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+  max-width:460px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.wrap{
+  max-width:720px;
+  margin:0 auto;
+  padding:0 18px;
+}
+
+.panel{
+  background:var(--panel-bg);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  margin-top:18px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+.search-row{position:relative;}
+.input-box{position:relative;}
+.search-icon{
+  position:absolute;
+  right:16px;
+  top:50%;
+  transform:translateY(-50%);
+  opacity:0.9;
+  font-size:15px;
+  pointer-events:none;
+}
+#guessInput{
+  width:100%;
+  padding:14px 46px 14px 16px;
+  border-radius:12px;
+  border:1.5px solid var(--line);
+  background:var(--hot-pink);
+  color:var(--cream);
+  font-family:'Josefin Sans', sans-serif;
+  font-size:16px;
+  font-weight:600;
+  outline:none;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+#guessInput:focus{border-color:var(--gold); box-shadow: 0 0 12px rgba(255,45,149,0.5);}
+#guessInput::placeholder{color:rgba(255,255,255,0.75);}
+#guessInput:disabled{
+  background: rgba(20,4,16,0.6);
+  color: rgba(255,255,255,0.4);
+  border-color: rgba(255,255,255,0.1);
+  cursor: not-allowed;
+}
+
+.suggestions{
+  margin-top:6px;
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  display:none;
+}
+.suggestions.show{display:block;}
+.suggestion{
+  padding:11px 14px;
+  cursor:pointer;
+  background:var(--panel-bg-strong);
+  font-size:15px;
+  font-weight:500;
+  border-bottom:1px solid var(--line);
+}
+.suggestion:last-child{border-bottom:none;}
+.suggestion:hover, .suggestion.active{background:rgba(255,224,102,0.25);}
+
+.meta-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:14px;
+  font-size:12.5px;
+  font-weight:600;
+  letter-spacing:0.04em;
+  color:rgba(255,255,255,0.85);
+}
+.pill{
+  background:rgba(255,224,102,0.18);
+  border:1px solid rgba(255,224,102,0.5);
+  color:var(--gold);
+  padding:4px 10px;
+  border-radius:100px;
+  font-weight:700;
+}
+#guessCount{
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.legend{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-top:16px;
+  font-size:12px;
+  font-weight:500;
+  color:rgba(255,255,255,0.85);
+}
+.legend span{display:flex; align-items:center; gap:6px;}
+.dot{width:10px; height:10px; border-radius:3px; display:inline-block;}
+
+.grid-wrap{margin-top:22px; overflow-x:auto;}
+.grid{
+  display:grid;
+  grid-template-columns: 1.4fr 0.8fr 0.7fr 1fr 0.9fr 0.9fr;
+  gap:6px;
+  min-width:640px;
+}
+.col-head{
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--gold);
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+  padding:0 4px 6px;
+  text-align:center;
+}
+.col-head:first-child{text-align:left;}
+
+.cell{
+  border-radius:10px;
+  padding:12px 4px;
+  text-align:center;
+  font-size:12.5px;
+  font-weight:600;
+  min-height:52px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:2px;
+  line-height:1.15;
+  opacity:0;
+  transform: translateY(-8px) scale(0.92);
+  animation: dropIn 0.45s ease forwards;
+  border:1px solid rgba(0,0,0,0.1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.cell.name-cell{
+  align-items:flex-start;
+  text-align:left;
+  padding-left:10px;
+  font-weight:700;
+  font-size:14px;
+  letter-spacing:0.01em;
+  text-transform:uppercase;
+  background:var(--panel-bg-strong) !important;
+  color:var(--cream) !important;
+  border:1px solid var(--line) !important;
+}
+.cell .arrow{font-size:14px; margin-top:1px;}
+.correct{background:var(--correct); color:var(--ink);}
+.close-cell{background:var(--close); color:var(--ink);}
+.wrong-cell{background:var(--wrong); color:rgba(255,255,255,0.9); border: 1px solid rgba(255,255,255,0.15);}
+
+@keyframes dropIn{
+  to{opacity:1; transform:translateY(0) scale(1);}
+}
+
+.result{
+  margin-top:20px;
+  padding:20px;
+  border-radius:16px;
+  background:var(--panel-bg-strong);
+  border:1px solid var(--correct);
+  display:none;
+  text-align:center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.result.show{display:block; animation: fadeUp 0.5s ease;}
+.result.lost {border-color: var(--close);}
+@keyframes fadeUp{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+.result h2{
+  font-weight:700;
+  font-size:27px;
+  margin:0 0 6px;
+  color:var(--gold);
+  text-transform:uppercase;
+}
+.result p{margin:4px 0; font-size:14.5px; font-weight:400; color:rgba(255,255,255,0.9);}
+.result-actions{display:flex; gap:10px; justify-content:center; margin-top:14px; flex-wrap:wrap;}
+button.action{
+  font-family:'Josefin Sans', sans-serif;
+  font-weight:700;
+  font-size:14px;
+  padding:11px 18px;
+  border-radius:100px;
+  border:none;
+  cursor:pointer;
+  background:var(--gold);
+  color:var(--ink);
+  transition: transform 0.15s ease;
+}
+button.action:hover{transform:translateY(-2px);}
+
+.giveup-row{text-align:center; margin-top:16px; display:none;}
+.giveup-row button{
+  background:none;
+  border:none;
+  color:var(--gold);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+  font-family:'Josefin Sans', sans-serif;
+  font-size:12.5px;
+  font-weight:500;
+  text-decoration:underline;
+  cursor:pointer;
+}
+
+footer{
+  text-align:center;
+  margin-top:34px;
+  font-size:11.5px;
+  font-weight:500;
+  color:var(--cream);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.7);
+  opacity:0.85;
+  line-height:1.7;
+  padding:0 20px;
+}
+
+@media (max-width:480px){
+  .grid{grid-template-columns: 1.2fr 0.7fr 0.6fr 0.9fr 0.8fr 0.8fr;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Villa Files · Love Island USA · Season 8</div>
+  <h1>ISLANDER<span>.</span></h1>
+  <div class="subtitle">Guess today's Love Island USA Season 8 cast member. You only have <strong>5 tries</strong>! Every guess reveals clues.</div>
+</header>
+
+<div class="wrap">
+
+  <div class="panel">
+    <div class="search-row">
+      <div class="input-box">
+        <input type="text" id="guessInput" placeholder="Type an islander's name…" autocomplete="off">
+        <span class="search-icon">🔍</span>
+      </div>
+      <div class="suggestions" id="suggestions"></div>
+    </div>
+    <div class="meta-row">
+      <span class="pill" id="puzzleNum">#1</span>
+      <span id="guessCount">5 guesses left</span>
+    </div>
+
+    <div class="legend">
+      <span><i class="dot" style="background:var(--correct)"></i> Correct</span>
+      <span><i class="dot" style="background:var(--close)"></i> Close (age) (±1 year)</span>
+      <span><i class="dot" style="background:var(--wrong)"></i> Wrong</span>
+    </div>
+  </div>
+
+  <div class="grid-wrap">
+    <div class="grid" id="headerGrid">
+      <div class="col-head" style="text-align:left;">Islander</div>
+      <div class="col-head">Gender</div>
+      <div class="col-head">Age</div>
+      <div class="col-head">Hometown</div>
+      <div class="col-head">Entry Ep</div>
+      <div class="col-head">Role</div>
+    </div>
+    <div class="grid" id="guessGrid"></div>
+  </div>
+
+  <div class="result" id="resultBox">
+    <h2 id="resultTitle">🔥 Coupled up!</h2>
+    <p id="resultSub"></p>
+    <div class="result-actions">
+      <button class="action" id="shareBtn">Copy result</button>
+    </div>
+  </div>
+
+  <div class="giveup-row" id="giveUpRow">
+    <button id="giveUpBtn">reveal today's islander</button>
+  </div>
+
+</div>
+
+<footer>
+  Fan-made trivia game · not affiliated with Peacock, ITV America or Love Island USA.<br>
+  A new islander is chosen automatically each day based on your local date.
+</footer>
+
+<script>
+// ---------- DATA ----------
+const ISLANDERS = [
+  {name:"Aniya Harvey", gender:"Female", age:23, hometown:"Georgia", entryEp:"Ep 1", role:"OG"},
+  {name:"Beatriz Hatz", gender:"Female", age:25, hometown:"California", entryEp:"Ep 1", role:"OG"},
+  {name:"Bryce Alakai Dettloff", gender:"Male", age:29, hometown:"California", entryEp:"Ep 1", role:"OG"},
+  {name:"Kuman \"KC\" Chandler", gender:"Male", age:23, hometown:"California", entryEp:"Ep 1", role:"OG"},
+  {name:"Mackenzie \"Kenzie\" Annis", gender:"Female", age:24, hometown:"Georgia", entryEp:"Ep 1", role:"OG"},
+  {name:"Melanie Moreno", gender:"Female", age:24, hometown:"Pennsylvania", entryEp:"Ep 1", role:"OG"},
+  {name:"Sincere Rhea", gender:"Male", age:25, hometown:"New Jersey", entryEp:"Ep 1", role:"OG"},
+  {name:"Sean Reifel", gender:"Male", age:29, hometown:"Pennsylvania", entryEp:"Ep 1", role:"OG"},
+  {name:"Trinity Tatum", gender:"Female", age:23, hometown:"Virginia", entryEp:"Ep 1", role:"OG"},
+  {name:"Zach Georgiou", gender:"Male", age:26, hometown:"United Kingdom", entryEp:"Ep 1", role:"OG"},
+
+  {name:"Kayda Bosse", gender:"Female", age:22, hometown:"New Hampshire", entryEp:"Ep 2", role:"Bombshell"},
+  {name:"Gabriel Vasconcelos", gender:"Male", age:26, hometown:"Florida", entryEp:"Ep 2", role:"Bombshell"},
+  {name:"Corbin Mims", gender:"Male", age:21, hometown:"Florida", entryEp:"Ep 5", role:"Bombshell"},
+  {name:"Jennifer \"Jen\" Terry", gender:"Female", age:23, hometown:"Florida", entryEp:"Ep 5", role:"Bombshell"},
+  {name:"Caleb McDaniel", gender:"Male", age:21, hometown:"North Carolina", entryEp:"Ep 9", role:"Bombshell"},
+  {name:"Sol Dean", gender:"Female", age:24, hometown:"California", entryEp:"Ep 9", role:"Bombshell"},
+
+  {name:"Dylan Wrona", gender:"Male", age:24, hometown:"California", entryEp:"Ep 18", role:"Casa Amor"},
+  {name:"Gal Tshnieder", gender:"Male", age:29, hometown:"California", entryEp:"Ep 18", role:"Casa Amor"},
+  {name:"Ronnie Gunter", gender:"Male", age:25, hometown:"New York", entryEp:"Ep 18", role:"Casa Amor"},
+  {name:"Carl Lee Schmidt", gender:"Male", age:28, hometown:"Colorado", entryEp:"Ep 18", role:"Casa Amor"},
+  {name:"Tierra Davis", gender:"Female", age:25, hometown:"California", entryEp:"Ep 18", role:"Casa Amor"},
+  {name:"Alannah Keyser", gender:"Female", age:21, hometown:"Florida", entryEp:"Ep 18", role:"Casa Amor"},
+  {name:"Sydney Eugene", gender:"Female", age:25, hometown:"Florida", entryEp:"Ep 18", role:"Casa Amor"},
+  {name:"Chetan \"Chay\" Nehra", gender:"Male", age:27, hometown:"California", entryEp:"Ep 18", role:"Casa Amor"},
+  {name:"Corey Sawyer Jr.", gender:"Male", age:24, hometown:"Florida", entryEp:"Ep 18", role:"Casa Amor"},
+  {name:"Amora Cacheé Robinson", gender:"Female", age:21, hometown:"Florida", entryEp:"Ep 18", role:"Casa Amor"},
+  {name:"Jaiden Bacciocco", gender:"Female", age:22, hometown:"California", entryEp:"Ep 18", role:"Casa Amor"},
+  {name:"Parmida Keshani", gender:"Female", age:27, hometown:"Texas", entryEp:"Ep 18", role:"Casa Amor"},
+];
+
+const MAX_GUESSES = 5;
+
+// ---------- DAILY SEED ----------
+function daysSinceEpoch(d){
+  return Math.floor(d.getTime() / 86400000);
+}
+function getTodayIndex(){
+  const today = new Date();
+  const localMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const dayNum = daysSinceEpoch(localMidnight);
+  return ((dayNum % ISLANDERS.length) + ISLANDERS.length) % ISLANDERS.length;
+}
+const todayIndex = getTodayIndex();
+const target = ISLANDERS[todayIndex];
+
+// Establish today's exact timestamp day as baseline #1
+const currentDayNum = daysSinceEpoch(new Date());
+document.getElementById('puzzleNum').textContent = '#1';
+
+// ---------- STATE ----------
+let guesses = [];
+let solved = false;
+let gameOver = false;
+const storageKey = 'islander-usa-s8-' + todayIndex;
+
+try{
+  const saved = sessionStorage.getItem(storageKey);
+  if(saved){
+    const parsed = JSON.parse(saved);
+    guesses = parsed.guesses || [];
+    solved = parsed.solved || false;
+    gameOver = parsed.gameOver || (guesses.length >= MAX_GUESSES || solved);
+  }
+}catch(e){}
+
+// ---------- DOM ----------
+const input = document.getElementById('guessInput');
+const suggestionsEl = document.getElementById('suggestions');
+const guessGrid = document.getElementById('guessGrid');
+const guessCountEl = document.getElementById('guessCount');
+const resultBox = document.getElementById('resultBox');
+const resultTitle = document.getElementById('resultTitle');
+const resultSub = document.getElementById('resultSub');
+const giveUpRow = document.getElementById('giveUpRow');
+
+function saveState(){
+  try{
+    sessionStorage.setItem(storageKey, JSON.stringify({guesses, solved, gameOver}));
+  }catch(e){}
+}
+
+function renderSuggestions(query){
+  if(gameOver) return;
+  const guessedNames = new Set(guesses.map(g=>g.name));
+  const q = query.trim().toLowerCase();
+  if(!q){ suggestionsEl.classList.remove('show'); suggestionsEl.innerHTML=''; return; }
+  const matches = ISLANDERS.filter(i =>
+    i.name.toLowerCase().includes(q) && !guessedNames.has(i.name)
+  ).slice(0,6);
+  if(matches.length===0){ suggestionsEl.classList.remove('show'); suggestionsEl.innerHTML=''; return; }
+  suggestionsEl.innerHTML = matches.map(m =>
+    `<div class="suggestion" data-name="${m.name.replace(/"/g,'&quot;')}">${m.name}</div>`
+  ).join('');
+  suggestionsEl.classList.add('show');
+}
+
+input.addEventListener('input', ()=> renderSuggestions(input.value));
+input.addEventListener('keydown', (e)=>{
+  if(gameOver) return;
+  if(e.key === 'Enter'){
+    const q = input.value.trim().toLowerCase();
+    const exact = ISLANDERS.find(i => i.name.toLowerCase() === q);
+    if(exact) submitGuess(exact.name);
+  }
+});
+suggestionsEl.addEventListener('click', (e)=>{
+  if(gameOver) return;
+  const row = e.target.closest('.suggestion');
+  if(row) submitGuess(row.dataset.name);
+});
+document.addEventListener('click', (e)=>{
+  if(!e.target.closest('.search-row')) suggestionsEl.classList.remove('show');
+});
+
+function arrowFor(guessVal, targetVal){
+  if(guessVal === targetVal) return '';
+  return guessVal < targetVal ? '⬆' : '⬇';
+}
+
+function buildCell(html, cls){
+  return `<div class="cell ${cls}">${html}</div>`;
+}
+
+function renderGrid(){
+  guessGrid.innerHTML = '';
+  
+  const remaining = MAX_GUESSES - guesses.length;
+  if (gameOver) {
+    guessCountEl.textContent = "Game Over";
+    input.disabled = true;
+    input.placeholder = "No guesses remaining";
+  } else {
+    guessCountEl.textContent = remaining + (remaining === 1 ? ' guess left' : ' guesses left');
+    input.disabled = false;
+    input.placeholder = "Type an islander's name…";
+  }
+  
+  giveUpRow.style.display = 'none';
+
+  const ordered = [...guesses].reverse();
+  ordered.forEach((g)=>{
+    const nameCell = `<div class="cell name-cell">${g.name}</div>`;
+
+    const genderCls = g.gender===target.gender ? 'correct' : 'wrong-cell';
+    const genderCell = buildCell(g.gender, genderCls);
+
+    let ageCls, ageArrow='';
+    if(g.age===target.age){ 
+      ageCls='correct'; 
+    } else if(Math.abs(g.age - target.age) === 1) { 
+      ageCls='close-cell'; 
+      ageArrow = `<span class="arrow">${arrowFor(g.age, target.age)}</span>`; 
+    } else {
+      ageCls='wrong-cell';
+      ageArrow = `<span class="arrow">${arrowFor(g.age, target.age)}</span>`;
+    }
+    const ageCell = buildCell(g.age+ageArrow, ageCls);
+
+    const homeCls = g.hometown===target.hometown ? 'correct' : 'wrong-cell';
+    const homeCell = buildCell(g.hometown, homeCls);
+
+    const epCls = g.entryEp===target.entryEp ? 'correct' : 'wrong-cell';
+    const epCell = buildCell(g.entryEp, epCls);
+
+    const roleCls = g.role===target.role ? 'correct' : 'wrong-cell';
+    const roleCell = buildCell(g.role, roleCls);
+
+    guessGrid.insertAdjacentHTML('beforeend', nameCell+genderCell+ageCell+homeCell+epCell+roleCell);
+  });
+}
+
+function submitGuess(name){
+  if(gameOver) return;
+  const chosen = ISLANDERS.find(i=>i.name===name);
+  if(!chosen) return;
+  if(guesses.some(g=>g.name===chosen.name)) return;
+  
+  guesses.push(chosen);
+  input.value='';
+  suggestionsEl.classList.remove('show');
+
+  if(chosen.name === target.name){
+    solved = true;
+    gameOver = true;
+    renderGrid();
+    showResult(true);
+    saveState();
+    return;
+  }
+
+  if(guesses.length >= MAX_GUESSES){
+    gameOver = true;
+    renderGrid();
+    showResult(false);
+    saveState();
+    return;
+  }
+
+  renderGrid();
+  saveState();
+}
+
+function showResult(won){
+  resultBox.classList.remove('lost');
+  resultBox.classList.add('show');
+  
+  if(won){
+    resultTitle.textContent = '🔥 Coupled up!';
+    resultSub.textContent = `You got it in ${guesses.length} guess${guesses.length===1?'':'es'} — today's islander was ${target.name} (${target.role}, ${target.hometown}).`;
+  } else {
+    resultBox.classList.add('lost');
+    resultTitle.textContent = '💔 Dumped from the villa';
+    resultSub.textContent = `Max guesses reached! Today's islander was ${target.name} (${target.role}, entering on ${target.entryEp} from ${target.hometown}).`;
+  }
+}
+
+document.getElementById('shareBtn').addEventListener('click', ()=>{
+  const emojiRows = [...guesses].map(g=>{
+    const gEm = g.gender===target.gender?'🟩':'⬛';
+    const aEm = g.age===target.age?'🟩':(Math.abs(g.age - target.age)===1?'🟧':'⬛');
+    const hEm = g.hometown===target.hometown?'🟩':'⬛';
+    const eEm = g.entryEp===target.entryEp?'🟩':'⬛';
+    const rEm = g.role===target.role?'🟩':'⬛';
+    return gEm+aEm+hEm+eEm+rEm;
+  }).join('\n');
+  const scoreText = solved ? `${guesses.length}/5` : 'X/5';
+  const text = `Islander of the Day — USA S8 #1\nScore: ${scoreText}\n\n${emojiRows}`;
+  navigator.clipboard.writeText(text).then(()=>{
+    const btn = document.getElementById('shareBtn');
+    const original = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(()=> btn.textContent = original, 1500);
+  }).catch(()=>{
+    alert(text);
+  });
+});
+
+renderGrid();
+if(gameOver) {
+  showResult(solved);
+}
+</script>
+</body>
+</html>
